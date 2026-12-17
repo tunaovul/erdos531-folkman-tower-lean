@@ -1,0 +1,20 @@
+name = "erdos531_folkman_tower"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Erdos531FolkmanTower"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# The Mathlib commit of tag v4.33.1 (the one google-deepmind/formal-conjectures pinned at
+# 54914c8e), on which the proof was written and checked.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Erdos531FolkmanTower"
