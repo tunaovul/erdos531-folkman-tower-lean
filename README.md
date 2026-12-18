@@ -11,10 +11,11 @@ This repository contains a complete Lean 4 proof, checked by Lean's kernel, of t
 $$F(k) \le \mathrm{tw}_{2k-2}(2k+2) \qquad (k \ge 2),$$
 
 where $\mathrm{tw}_0(x) = x$ and $\mathrm{tw}_{h+1}(x) = 2^{\mathrm{tw}_h(x)}$: a tower of
-$2k - 2$ twos topped by $2k + 2$. This roughly halves the height of Taylor's tower, as that
-bound is quoted in the literature. As far as we found, the bound is new, but please read the
-caveats below: no human expert has checked it yet, we did not read Taylor's paper itself, and
-every ingredient of the proof is published. The problem itself (is $F(k)$ double exponential, or
+$2k - 2$ twos topped by $2k + 2$. This roughly halves the height of Taylor's tower, the only upper
+bound we found stated in the literature. It is probably not the best that published methods give: a
+2020 argument of T. Sanders seems to yield more for $k \ge 5$ (see
+[below](#what-is-known-and-what-is-new-here)). No human expert has checked the proof, and every
+ingredient of it is published. The problem itself (is $F(k)$ double exponential, or
 does it grow like a tower?) remains open, and this repository does not answer it.
 
 ## The theorem
@@ -59,14 +60,17 @@ Points to note:
 
 ## What is known, and what is new here
 
-- **Upper bound.** A. D. Taylor, *Bounds for the disjoint unions theorem*, J. Combin. Theory
-  Ser. A 30 (1981) 339–344. We did not read this paper (it is paywalled), and rely on how it is
-  quoted. J. Balogh, M. Lavrov, G. Shakan and A. Z. Wagner, *Monochromatic Hilbert cubes and
-  arithmetic progressions* (Electron. J. Combin. 2019,
-  [arXiv:1805.08938](https://arxiv.org/abs/1805.08938)), state Taylor's upper bound for $F(k)$ as
-  a tower of height $4k - 3$. B. Frederickson and L. Yepremyan (Q. J. Math. 2025,
-  [arXiv:2308.13489](https://arxiv.org/abs/2308.13489), Theorem 1.2) quote Taylor's bound for the
-  $r$-colour disjoint unions theorem with $t$ sets as a tower of height $2r(t-1)$.
+- **Upper bound, stated.** A. D. Taylor, *Bounds for the disjoint unions theorem*, J. Combin. Theory
+  Ser. A 30 (1981) 339–344, Corollary 3.4: $F(k)$ is at most a stack of $4k - 3$ threes. His
+  Theorem 3.1 bounds the $r$-colour disjoint unions theorem with $t$ sets by a stack of height
+  $2r(t-1)$.
+- **Upper bound, implicit.** T. Sanders, *Bootstrapping partition regularity of linear systems*
+  (Proc. Edinb. Math. Soc. 2020, [arXiv:1904.07581](https://arxiv.org/abs/1904.07581)), proves a
+  bound $\exp\exp(r^{O(1)})$ for $r$ colours and any fixed partition regular system, Folkman's
+  included. He does not state how the constant depends on $k$. By our own unrefereed reading,
+  tracking it through his proof should give $F(k)$ at most a tower of bounded height, about five
+  exponentials. For $k \ge 5$ that would be smaller than the bound proved here. We noticed this on
+  2026-12-18, after this repository was published.
 - **Lower bounds.** P. Erdős and J. Spencer (1989) proved $F(k) \ge 2^{ck^2/\log k}$, and
   J. Balogh, S. Eberhard, B. Narayanan, A. Treglown and A. Z. Wagner (2017,
   [arXiv:1703.02473](https://arxiv.org/abs/1703.02473)) proved $F(k) \ge 2^{2^{k-1}/k}$.
@@ -76,16 +80,16 @@ $\mathrm{tw}_h(1)$. Since $2k + 2 < \mathrm{tw}_{2k-1}(1)$ for $k \ge 2$,
 
 $$\mathrm{tw}_{2k-2}(2k+2) < \mathrm{tw}_{2k-2}\big(\mathrm{tw}_{2k-1}(1)\big) = \mathrm{tw}_{4k-3}(1),$$
 
-so, if the quotations of Taylor's bound are accurate, the bound here is smaller for every
-$k \ge 2$, whatever the exact entries of Taylor's tower. In terms of height it is a tower of twos
+so the bound here is smaller than Taylor's for every $k \ge 2$. In terms of height it is a tower of twos
 of height $2k + O(\log^* k)$ against $4k - 3$. The gap between a double exponential and a tower is
 untouched.
 
 **Novelty.** A literature search on 2026-12-16 (arXiv, OpenAlex, Semantic Scholar, MathOverflow,
 zbMATH, GitHub code, repositories and issues, erdosproblems.com, and the works citing Taylor 1981,
 Johnston–Lu–Milans 2015, Gunderson–Rödl–Sidorenko 1999, Balogh et al. 2017 and
-Frederickson–Yepremyan 2025) found no improvement of Taylor's upper bound. So, as far as we found,
-the bound is new. It has not been checked by a human expert. Every ingredient is published, and
+Frederickson–Yepremyan 2025) found no stated improvement of Taylor's upper bound. The value of
+the result is an elementary proof that is checked in Lean. It is probably not the best bound that
+published methods give (see Sanders above). It has not been checked by a human expert. Every ingredient is published, and
 the argument combines them in a short way that an expert may well consider routine:
 
 - the off-diagonal induction of Frederickson and Yepremyan (2025, Theorem 5.1), which they use for
@@ -216,7 +220,7 @@ human wrote the mathematics or the Lean proof. The workflow has four fixed rules
 - E. Szemerédi, *On sets of integers containing no four elements in arithmetic progression*, Acta
   Math. Acad. Sci. Hungar. 20 (1969) 89–104.
 - A. D. Taylor, *Bounds for the disjoint unions theorem*, J. Combin. Theory Ser. A 30 (1981)
-  339–344. (Not read by us.)
+  339–344.
 - [Erdős problem #531](https://www.erdosproblems.com/531)
 
 ## License
