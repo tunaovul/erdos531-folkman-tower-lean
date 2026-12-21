@@ -10,12 +10,12 @@ This repository contains a complete Lean 4 proof, checked by Lean's kernel, of t
 
 $$F(k) \le \mathrm{tw}_{2k-2}(2k+2) \qquad (k \ge 2),$$
 
-where $\mathrm{tw}_0(x) = x$ and $\mathrm{tw}_{h+1}(x) = 2^{\mathrm{tw}_h(x)}$: a tower of
-$2k - 2$ twos topped by $2k + 2$. This roughly halves the height of Taylor's tower, the only upper
+where $`\mathrm{tw}_0(x) = x`$ and $`\mathrm{tw}_{h+1}(x) = 2^{\mathrm{tw}_h(x)}`$: a tower of
+$`2k - 2`$ twos topped by $`2k + 2`$. This roughly halves the height of Taylor's tower, the only upper
 bound we found stated in the literature. It is probably not the best that published methods give: a
-2020 argument of T. Sanders seems to yield more for $k \ge 5$ (see
+2020 argument of T. Sanders seems to yield more for $`k \ge 5`$ (see
 [below](#what-is-known-and-what-is-new-here)). No human expert has checked the proof, and every
-ingredient of it is published. The problem itself (is $F(k)$ double exponential, or
+ingredient of it is published. The problem itself (is $`F(k)`$ double exponential, or
 does it grow like a tower?) remains open, and this repository does not answer it.
 
 ## The theorem
@@ -75,8 +75,8 @@ Points to note:
   J. Balogh, S. Eberhard, B. Narayanan, A. Treglown and A. Z. Wagner (2017,
   [arXiv:1703.02473](https://arxiv.org/abs/1703.02473)) proved $F(k) \ge 2^{2^{k-1}/k}$.
 
-**Comparison.** A tower of height $h$ whose entries are all at least 2 is at least
-$\mathrm{tw}_h(1)$. Since $2k + 2 < \mathrm{tw}_{2k-1}(1)$ for $k \ge 2$,
+**Comparison.** A tower of height $`h`$ whose entries are all at least 2 is at least
+$`\mathrm{tw}_h(1)`$. Since $`2k + 2 < \mathrm{tw}_{2k-1}(1)`$ for $`k \ge 2`$,
 
 $$\mathrm{tw}_{2k-2}(2k+2) < \mathrm{tw}_{2k-2}\big(\mathrm{tw}_{2k-1}(1)\big) = \mathrm{tw}_{4k-3}(1),$$
 
@@ -114,41 +114,40 @@ independently from the statement alone, replaces the Lubell mass by a greedy cho
 proves its own cube lemma. It goes as follows (red is `true`, blue is `false`).
 
 1. **Configurations** (`Cfg.lean`). `Q a b n`: for every 2-colouring of the finite subsets of
-   ℕ there are $a$ pairwise disjoint nonempty subsets of $\lbrace 0, \dots, n-1\rbrace$ all of whose
-   nonempty unions are red, or $b$ such sets all of whose nonempty unions are blue. `Q_base`:
-   `Q 1 b b` (either some nonempty subset of $\lbrace 0, \dots, b-1\rbrace$ is red, or all of them are
-   blue and the $b$ singletons form a blue configuration).
-2. **Greedy dichotomy** (`Dich.lean`). Choose $b$ "positions" $p_0, \dots, p_{b-1}$ in
-   $\lbrace 0, \dots, L-1\rbrace$ one at a time. Either some choice makes every nonempty combination of
-   positions good (blue), or at some step $j$ a single slice is dense: for some $I \subseteq
-   \{0, \dots, j-1\}$ and earlier positions, at least$L/2^{b-1}$ values$y$ of$p_j$ make the
-   combination $I \cup \lbrace j\rbrace$ bad (red).
-3. **Density box lemma** (`Box.lean`). On a mixed-radix grid $\lbrace 0, \dots, W(D, e) - 1\rbrace$, a
-   relation that holds on at least a $2^{-e}$ fraction of the points holds on a whole
-   $D$-dimensional box $u + \sum_{c \in J} s_c$, $J \subseteq \lbrace 0, \dots, D-1\rbrace$, with
-   superincreasing steps $s_c$. Each dimension costs one pair-counting step (`kst`), which turns
-   density $2^{-e}$ into $2^{-(2e+1)}$, so $W(D, e) = 2^{(e+1) 2^D - (e+1)}$.
+   ℕ there are $`a`$ pairwise disjoint nonempty subsets of $`\lbrace 0, \dots, n-1\rbrace`$ all of whose
+   nonempty unions are red, or $`b`$ such sets all of whose nonempty unions are blue. `Q_base`:
+   `Q 1 b b` (either some nonempty subset of $`\lbrace 0, \dots, b-1\rbrace`$ is red, or all of them are
+   blue and the $`b`$ singletons form a blue configuration).
+2. **Greedy dichotomy** (`Dich.lean`). Choose $`b`$ "positions" $`p_0, \dots, p_{b-1}`$ in
+   $`\lbrace 0, \dots, L-1\rbrace`$ one at a time. Either some choice makes every nonempty combination of
+   positions good (blue), or at some step $`j`$ a single slice is dense: for some $`I \subseteq \{0, \dots, j-1\}`$ and earlier positions, at least$`L/2^{b-1}`$ values$`y`$ of$`p_j`$ make the
+   combination $`I \cup \lbrace j\rbrace`$ bad (red).
+3. **Density box lemma** (`Box.lean`). On a mixed-radix grid $`\lbrace 0, \dots, W(D, e) - 1\rbrace`$, a
+   relation that holds on at least a $`2^{-e}`$ fraction of the points holds on a whole
+   $`D`$-dimensional box $`u + \sum_{c \in J} s_c`$, $`J \subseteq \lbrace 0, \dots, D-1\rbrace`$, with
+   superincreasing steps $`s_c`$. Each dimension costs one pair-counting step (`kst`), which turns
+   density $`2^{-e}`$ into $`2^{-(2e+1)}`$, so $`W(D, e) = 2^{(e+1) 2^D - (e+1)}`$.
 4. **Recursion step** (`QStep.lean`). `Q a b d → Q (a+1) b n` with
-   $n = (b + (d + W(d, b-1) + 1)^2)^2$. A grid point is read as a set: a fixed anchor plus an
-   initial segment of each of $d$ chains, one block of chains per position. In the sparse case
-   the $b$ blocks are a blue configuration. In the dense case the box lemma gives a red cube: a
-   base set $B$ and $d$ disjoint generators $E_c$ (the differences of the chain segments) with
-   $B \cup \bigcup_{c \in J} E_c$ red for every $J$. Applying `Q a b d` to the colouring
-   $J \mapsto \chi(\bigcup_{c \in J} E_c)$ gives a blue $b$-configuration, or a red
-   $a$-configuration, which together with $B$ is a red $(a+1)$-configuration. This is the
+   $`n = (b + (d + W(d, b-1) + 1)^2)^2`$. A grid point is read as a set: a fixed anchor plus an
+   initial segment of each of $`d`$ chains, one block of chains per position. In the sparse case
+   the $`b`$ blocks are a blue configuration. In the dense case the box lemma gives a red cube: a
+   base set $`B`$ and $`d`$ disjoint generators $`E_c`$ (the differences of the chain segments) with
+   $`B \cup \bigcup_{c \in J} E_c`$ red for every $`J`$. Applying `Q a b d` to the colouring
+   $`J \mapsto \chi(\bigcup_{c \in J} E_c)`$ gives a blue $`b`$-configuration, or a red
+   $`a`$-configuration, which together with $`B`$ is a red $`(a+1)`$-configuration. This is the
    Frederickson–Yepremyan step for finite unions.
-5. **Last step in the integers** (`Top.lean`). The same dichotomy is run on the $k$ digits of
-   numbers $\sum_i (p_i + 1)\thinspace \Omega^i$ in base $\Omega = W(d+1, k-1) + 1$. Sparse case: $k$
-   blue integers $(p_i + 1)\Omega^i$. Dense case: the box lemma in one digit gives
-   superincreasing $s_0, \dots, s_d$ and a red integer cube; `Q (k-1) k d` applied to
-   $J \mapsto \chi\big((\sum_{c \in J} s_c)\thinspace \Omega^j\big)$ gives $k$ blue integers, or $k - 1$
-   red ones that together with the base of the cube are $k$ red integers. Superincreasing steps
-   make the integers distinct. The total is at most $(W(d+1, k-1) + 1)^k$. Doing this step in
+5. **Last step in the integers** (`Top.lean`). The same dichotomy is run on the $`k`$ digits of
+   numbers $`\sum_i (p_i + 1)\thinspace \Omega^i`$ in base $`\Omega = W(d+1, k-1) + 1`$. Sparse case: $`k`$
+   blue integers $`(p_i + 1)\Omega^i`$. Dense case: the box lemma in one digit gives
+   superincreasing $`s_0, \dots, s_d`$ and a red integer cube; `Q (k-1) k d` applied to
+   $`J \mapsto \chi\big((\sum_{c \in J} s_c)\thinspace \Omega^j\big)`$ gives $`k`$ blue integers, or $`k - 1`$
+   red ones that together with the base of the cube are $`k`$ red integers. Superincreasing steps
+   make the integers distinct. The total is at most $`(W(d+1, k-1) + 1)^k`$. Doing this step in
    the integers, rather than encoding sets as binary numbers, saves one exponential.
 6. **Arithmetic** (`Tower.lean`, `Proof.lean`). Each recursion step costs two exponentials
-   (`budgetQ`: the new $n$ plus $k + 2$ is at most $2^{2^{d + k + 2}}$), and so does the last
-   step (`budgetTop`). Starting from `Q 1 k k` and taking $k - 2$ steps to reach
-   `Q (k-1) k d` gives $F(k) \le \mathrm{tw}_{2k-2}(2k+2)$.
+   (`budgetQ`: the new $`n`$ plus $`k + 2`$ is at most $`2^{2^{d + k + 2}}`$), and so does the last
+   step (`budgetTop`). Starting from `Q 1 k k` and taking $`k - 2`$ steps to reach
+   `Q (k-1) k d` gives $`F(k) \le \mathrm{tw}_{2k-2}(2k+2)`$.
 
 ## Building
 
