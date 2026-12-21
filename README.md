@@ -120,7 +120,7 @@ proves its own cube lemma. It goes as follows (red is `true`, blue is `false`).
    blue and the $`b`$ singletons form a blue configuration).
 2. **Greedy dichotomy** (`Dich.lean`). Choose $`b`$ "positions" $`p_0, \dots, p_{b-1}`$ in
    $`\lbrace 0, \dots, L-1\rbrace`$ one at a time. Either some choice makes every nonempty combination of
-   positions good (blue), or at some step $`j`$ a single slice is dense: for some $`I \subseteq \{0, \dots, j-1\}`$ and earlier positions, at least$`L/2^{b-1}`$ values$`y`$ of$`p_j`$ make the
+   positions good (blue), or at some step $`j`$ a single slice is dense: for some $`I \subseteq \{0, \dots, j-1\}`$ and earlier positions, at least $`L/2^{b-1}`$ values $`y`$ of $`p_j`$ make the
    combination $`I \cup \lbrace j\rbrace`$ bad (red).
 3. **Density box lemma** (`Box.lean`). On a mixed-radix grid $`\lbrace 0, \dots, W(D, e) - 1\rbrace`$, a
    relation that holds on at least a $`2^{-e}`$ fraction of the points holds on a whole
