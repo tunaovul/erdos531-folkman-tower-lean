@@ -1,6 +1,6 @@
 # A tower bound for Folkman numbers (Erdős #531) in Lean 4
 
-The Folkman number $F(k)$ is the least $N$ such that every 2-colouring of $\{1, \dots, N\}$
+The Folkman number $F(k)$ is the least $N$ such that every 2-colouring of $\lbrace 1, \dots, N\rbrace$
 contains a set of $k$ distinct positive integers whose nonempty subset sums are all at most $N$
 and all of one colour. [Erdős problem #531](https://www.erdosproblems.com/531) asks to estimate
 $F(k)$. The known lower bounds are double exponential in $k$. The upper bound we found in the
@@ -53,7 +53,7 @@ Points to note:
   `Erdos531FolkmanTower/Proof.lean` derives this in one line, with `F` copied from the pull
   request.
 - Only the colours of $1, \dots, N$ matter, because every nonempty subset sum is positive and at
-  most the total, so a colouring of all of ℕ is the same as a colouring of $\{1, \dots, N\}$.
+  most the total, so a colouring of all of ℕ is the same as a colouring of $\lbrace 1, \dots, N\rbrace$.
 - `2 * k - 2` is natural subtraction, harmless for $k \ge 2$. The cases $k = 0, 1$ are excluded.
 - The bound is useless for small $k$: for $k = 2$ it is $2^{64}$, while $F(2) = 9$. Only the
   height of the tower matters.
@@ -114,18 +114,18 @@ independently from the statement alone, replaces the Lubell mass by a greedy cho
 proves its own cube lemma. It goes as follows (red is `true`, blue is `false`).
 
 1. **Configurations** (`Cfg.lean`). `Q a b n`: for every 2-colouring of the finite subsets of
-   ℕ there are $a$ pairwise disjoint nonempty subsets of $\{0, \dots, n-1\}$ all of whose
+   ℕ there are $a$ pairwise disjoint nonempty subsets of $\lbrace 0, \dots, n-1\rbrace$ all of whose
    nonempty unions are red, or $b$ such sets all of whose nonempty unions are blue. `Q_base`:
-   `Q 1 b b` (either some nonempty subset of $\{0, \dots, b-1\}$ is red, or all of them are
+   `Q 1 b b` (either some nonempty subset of $\lbrace 0, \dots, b-1\rbrace$ is red, or all of them are
    blue and the $b$ singletons form a blue configuration).
 2. **Greedy dichotomy** (`Dich.lean`). Choose $b$ "positions" $p_0, \dots, p_{b-1}$ in
-   $\{0, \dots, L-1\}$ one at a time. Either some choice makes every nonempty combination of
+   $\lbrace 0, \dots, L-1\rbrace$ one at a time. Either some choice makes every nonempty combination of
    positions good (blue), or at some step $j$ a single slice is dense: for some $I \subseteq
-   \{0, \dots, j-1\}$ and earlier positions, at least $L/2^{b-1}$ values $y$ of $p_j$ make the
-   combination $I \cup \{j\}$ bad (red).
-3. **Density box lemma** (`Box.lean`). On a mixed-radix grid $\{0, \dots, W(D, e) - 1\}$, a
+   \{0, \dots, j-1\}$ and earlier positions, at least$L/2^{b-1}$ values$y$ of$p_j$ make the
+   combination $I \cup \lbrace j\rbrace$ bad (red).
+3. **Density box lemma** (`Box.lean`). On a mixed-radix grid $\lbrace 0, \dots, W(D, e) - 1\rbrace$, a
    relation that holds on at least a $2^{-e}$ fraction of the points holds on a whole
-   $D$-dimensional box $u + \sum_{c \in J} s_c$, $J \subseteq \{0, \dots, D-1\}$, with
+   $D$-dimensional box $u + \sum_{c \in J} s_c$, $J \subseteq \lbrace 0, \dots, D-1\rbrace$, with
    superincreasing steps $s_c$. Each dimension costs one pair-counting step (`kst`), which turns
    density $2^{-e}$ into $2^{-(2e+1)}$, so $W(D, e) = 2^{(e+1) 2^D - (e+1)}$.
 4. **Recursion step** (`QStep.lean`). `Q a b d → Q (a+1) b n` with
@@ -138,10 +138,10 @@ proves its own cube lemma. It goes as follows (red is `true`, blue is `false`).
    $a$-configuration, which together with $B$ is a red $(a+1)$-configuration. This is the
    Frederickson–Yepremyan step for finite unions.
 5. **Last step in the integers** (`Top.lean`). The same dichotomy is run on the $k$ digits of
-   numbers $\sum_i (p_i + 1)\,\Omega^i$ in base $\Omega = W(d+1, k-1) + 1$. Sparse case: $k$
+   numbers $\sum_i (p_i + 1)\thinspace \Omega^i$ in base $\Omega = W(d+1, k-1) + 1$. Sparse case: $k$
    blue integers $(p_i + 1)\Omega^i$. Dense case: the box lemma in one digit gives
    superincreasing $s_0, \dots, s_d$ and a red integer cube; `Q (k-1) k d` applied to
-   $J \mapsto \chi\big((\sum_{c \in J} s_c)\,\Omega^j\big)$ gives $k$ blue integers, or $k - 1$
+   $J \mapsto \chi\big((\sum_{c \in J} s_c)\thinspace \Omega^j\big)$ gives $k$ blue integers, or $k - 1$
    red ones that together with the base of the cube are $k$ red integers. Superincreasing steps
    make the integers distinct. The total is at most $(W(d+1, k-1) + 1)^k$. Doing this step in
    the integers, rather than encoding sets as binary numbers, saves one exponential.
