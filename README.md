@@ -70,7 +70,10 @@ Points to note:
   included. He does not state how the constant depends on $k$. By our own unrefereed reading,
   tracking it through his proof should give $F(k)$ at most a tower of bounded height, about five
   exponentials. For $k \ge 5$ that would be smaller than the bound proved here. We noticed this on
-  2026-12-18, after this repository was published.
+  2026-12-18, after this repository was published, and learned on 2026-12-21 that experts already
+  knew that his paper gives a tower of bounded height. We have also been told that stronger bounds
+  are known. We have no written source for them. So for large $k$ the bound here is not the best
+  known one.
 - **Lower bounds.** P. Erdős and J. Spencer (1989) proved $F(k) \ge 2^{ck^2/\log k}$, and
   J. Balogh, S. Eberhard, B. Narayanan, A. Treglown and A. Z. Wagner (2017,
   [arXiv:1703.02473](https://arxiv.org/abs/1703.02473)) proved $F(k) \ge 2^{2^{k-1}/k}$.
